@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="description" content="ROLL FOR GOOD — mortalhas premium onde cada pack financia uma causa real. Escaneia o QR, vê para onde foi o teu dinheiro e acompanha o impacto da comunidade.">
+  <meta name="robots" content="noindex">
+  <title>ROLL FOR GOOD | Enrola. Participa. Transforma.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── TOKENS ──────────────────────────────────────────────── */
+    :root {
+      --forest-deep: #0B1F16;
+      --forest:      #123524;
+      --forest-mid:  #1B4332;
+      --forest-lt:   #23604A;
+      --cream:       #F3ECD8;
+      --cream-dim:   #C9C2AE;
+      --cream-mute:  rgba(243,236,216,.62);
+      --line:        rgba(243,236,216,.14);
+      --line-strong: rgba(243,236,216,.28);
+      --earth:       #4FA65B;
+      --future:      #4A86E8;
+      --hope:        #EE8B33;
+      --care:        #9B7BE0;
+      --pride-a:     #E8453C;
+      --pride-b:     #F5A623;
+      --pride-c:     #4FA65B;
+      --pride-d:     #4A86E8;
+      --pride-e:     #9B7BE0;
+      --radius-sm:   8px;
+      --radius-md:   16px;
+      --radius-lg:   26px;
+      --font-display:'Anton', 'Arial Narrow', Impact, sans-serif;
+      --font-body:   'Inter', system-ui, -apple-system, sans-serif;
+      --max-w:       1180px;
+      --section-pad: clamp(64px, 9vw, 120px) 0;
+    }
+
+    /* ── RESET ───────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--forest-deep);
+      color: var(--cream);
+      font-size: 1rem;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img, svg { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; font-size: inherit; }
+    button { cursor: pointer; border: none; background: none; color: inherit; }
+
+    /* ── UTILITIES ───────────────────────────────────────────── */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
+    .section { padding: var(--section-pad); position: relative; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .55rem;
+      font-size: .72rem; font-weight: 600; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--cream-mute);
+      margin-bottom: 1.1rem;
+    }
+    .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--line-strong); }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: .01em; line-height: 1.02; text-transform: uppercase; }
+    .h-xl { font-size: clamp(2.6rem, 7.5vw, 5.4rem); }
+    .h-lg { font-size: clamp(2rem, 4.6vw, 3.2rem); }
+    .h-md { font-size: clamp(1.35rem, 2.4vw, 1.75rem); }
+    .lead { font-size: clamp(1rem, 1.4vw, 1.13rem); color: var(--cream-mute); max-width: 62ch; }
+    .muted { color: var(--cream-mute); }
+    .tiny { font-size: .8rem; line-height: 1.6; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+      padding: .95rem 1.7rem; border-radius: 999px;
+      font-weight: 600; font-size: .92rem; letter-spacing: .02em;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease, color .18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--cream); color: var(--forest-deep); }
+    .btn-primary:hover { background: #fff; }
+    .btn-ghost { border: 1px solid var(--line-strong); color: var(--cream); }
+    .btn-ghost:hover { border-color: var(--cream); background: rgba(243,236,216,.06); }
+
+    .card {
+      background: linear-gradient(180deg, rgba(243,236,216,.055), rgba(243,236,216,.02));
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: clamp(20px, 3vw, 30px);
+    }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ── NAV ─────────────────────────────────────────────────── */
+    header.nav {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(11,31,22,.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 70px; }
+    .brand { display: flex; align-items: center; gap: .65rem; }
+    .brand-mark { width: 30px; height: 30px; flex: none; }
+    .brand-name { font-family: var(--font-display); font-size: 1.12rem; letter-spacing: .05em; }
+    .nav-links { display: flex; gap: 1.9rem; }
+    .nav-links a { font-size: .86rem; color: var(--cream-mute); transition: color .18s ease; }
+    .nav-links a:hover { color: var(--cream); }
+    .nav .btn { padding: .6rem 1.15rem; font-size: .82rem; }
+    @media (max-width: 900px) { .nav-links { display: none; } }
+
+    /* ── HERO ────────────────────────────────────────────────── */
+    .hero { position: relative; padding: clamp(70px, 11vw, 140px) 0 clamp(50px, 7vw, 90px); overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: -20% -10% auto -10%; height: 130%;
+      background:
+        radial-gradient(60% 55% at 18% 12%, rgba(35,96,74,.55), transparent 70%),
+        radial-gradient(50% 50% at 88% 30%, rgba(79,166,91,.18), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+    @media (max-width: 940px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero h1 span.accent {
+      background: linear-gradient(92deg, var(--pride-a), var(--pride-b) 28%, var(--pride-c) 55%, var(--pride-d) 78%, var(--pride-e));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-lead { margin: 1.6rem 0 2.1rem; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .hero-note { margin-top: 1.5rem; font-size: .8rem; color: var(--cream-mute); }
+
+    .stat-row {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--line); border: 1px solid var(--line);
+      border-radius: var(--radius-md); overflow: hidden; margin-top: clamp(38px, 6vw, 64px);
+    }
+    .stat { background: var(--forest-deep); padding: clamp(18px, 2.6vw, 26px); }
+    .stat b { display: block; font-family: var(--font-display); font-size: clamp(1.6rem, 3.2vw, 2.35rem); line-height: 1; }
+    .stat span { font-size: .78rem; color: var(--cream-mute); letter-spacing: .04em; }
+    @media (max-width: 700px) { .stat-row { grid-template-columns: 1fr; } }
+
+    /* pack visual */
+    .packs { display: grid; gap: 12px; }
+    .pack {
+      position: relative; border-radius: 10px; padding: 18px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      border: 1px solid rgba(0,0,0,.25);
+      box-shadow: 0 18px 40px rgba(0,0,0,.35);
+      transition: transform .25s ease;
+    }
+    .pack:hover { transform: translateX(-6px); }
+    .pack-name { font-family: var(--font-display); font-size: 1.05rem; letter-spacing: .06em; }
+    .pack-meta { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+    .pack-leaf { width: 26px; height: 26px; flex: none; opacity: .9; }
+    .pack--pride { background: linear-gradient(100deg, #2A2A2E, #1A1A1D); color: var(--cream); }
+    .pack--pride .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; border-radius: 10px 0 0 10px;
+      background: linear-gradient(180deg, var(--pride-a), var(--pride-b), var(--pride-c), var(--pride-d), var(--pride-e)); }
+    .pack--earth  { background: linear-gradient(100deg, #1E4433, #142E23); color: var(--cream); }
+    .pack--future { background: linear-gradient(100deg, #24405F, #16283B); color: var(--cream); }
+    .pack--kraft  { background: linear-gradient(100deg, #C8A87C, #B3936A); color: #2A2118; }
+
+    /* ── STEPS ───────────────────────────────────────────────── */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 24px); margin-top: 2.8rem; }
+    @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+    .step-n { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; color: var(--line-strong); margin-bottom: .8rem; }
+    .step h3 { margin-bottom: .6rem; font-size: 1.12rem; }
+    .step p { font-size: .93rem; color: var(--cream-mute); }
+
+    /* ── DROPS ───────────────────────────────────────────────── */
+    .drops { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 24px); margin-top: 2.8rem; }
+    @media (max-width: 940px) { .drops { grid-template-columns: 1fr; } }
+    .drop { position: relative; overflow: hidden; display: flex; flex-direction: column; }
+    .drop::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--c, var(--cream)); }
+    .drop-tag {
+      display: inline-block; font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+      padding: .3rem .7rem; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--cream-mute);
+      margin-bottom: 1.1rem; align-self: flex-start;
+    }
+    .drop h3 { font-size: 1.6rem; margin-bottom: .35rem; }
+    .drop .cause { font-size: .86rem; color: var(--c); font-weight: 600; margin-bottom: 1rem; }
+    .drop p { font-size: .92rem; color: var(--cream-mute); margin-bottom: 1.4rem; }
+    .drop-figure { margin-top: auto; }
+    .donation { font-family: var(--font-display); font-size: 1.9rem; line-height: 1; }
+    .donation small { font-family: var(--font-body); font-size: .78rem; font-weight: 400; color: var(--cream-mute); letter-spacing: 0; text-transform: none; display: block; margin-top: .35rem; }
+    .progress { height: 6px; border-radius: 999px; background: rgba(243,236,216,.1); overflow: hidden; margin: 1.1rem 0 .55rem; }
+    .progress i { display: block; height: 100%; width: 0; background: var(--c); border-radius: 999px; transition: width 1.4s cubic-bezier(.2,.7,.3,1); }
+    .progress-label { display: flex; justify-content: space-between; font-size: .76rem; color: var(--cream-mute); }
+    .pride-swatch { display: flex; gap: 3px; margin-bottom: 1rem; }
+    .pride-swatch i { width: 22px; height: 5px; border-radius: 2px; }
+
+    /* ── SCANNER ─────────────────────────────────────────────── */
+    .scan-wrap { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
+    @media (max-width: 940px) { .scan-wrap { grid-template-columns: 1fr; } }
+    .scan-form { display: flex; gap: .6rem; margin: 1.6rem 0 .9rem; flex-wrap: wrap; }
+    .scan-form input {
+      flex: 1 1 220px; padding: .9rem 1.1rem; border-radius: 999px;
+      border: 1px solid var(--line-strong); background: rgba(243,236,216,.04); color: var(--cream);
+      letter-spacing: .06em;
+    }
+    .scan-form input:focus { outline: 2px solid var(--forest-lt); outline-offset: 1px; }
+    .code-chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .code-chip { font-size: .74rem; padding: .35rem .75rem; border-radius: 999px; border: 1px dashed var(--line-strong); color: var(--cream-mute); letter-spacing: .05em; }
+    .code-chip:hover { color: var(--cream); border-color: var(--cream); }
+
+    .receipt { position: relative; }
+    .receipt-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px dashed var(--line-strong); }
+    .receipt-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82rem; letter-spacing: .1em; color: var(--cream-mute); }
+    .receipt-body { padding: 1.3rem 0; display: grid; gap: .85rem; }
+    .r-line { display: flex; justify-content: space-between; gap: 1rem; font-size: .92rem; }
+    .r-line span:first-child { color: var(--cream-mute); }
+    .r-line b { font-weight: 600; }
+    .r-total { border-top: 1px dashed var(--line-strong); padding-top: 1.1rem; display: flex; justify-content: space-between; align-items: baseline; }
+    .r-total b { font-family: var(--font-display); font-size: 1.8rem; }
+    .receipt-foot { font-size: .78rem; color: var(--cream-mute); border-top: 1px dashed var(--line-strong); padding-top: 1rem; }
+    .qr { width: 84px; height: 84px; flex: none; border-radius: 8px; }
+    .r-error { color: var(--hope); font-size: .88rem; }
+
+    /* ── LEDGER ──────────────────────────────────────────────── */
+    .ledger { margin-top: 2.6rem; border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; }
+    .ledger-row { display: grid; grid-template-columns: 130px 1fr 1.1fr 120px; gap: 1rem; padding: 1rem clamp(14px, 2vw, 22px); border-bottom: 1px solid var(--line); font-size: .9rem; align-items: center; }
+    .ledger-row:last-child { border-bottom: none; }
+    .ledger-head { background: rgba(243,236,216,.04); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--cream-mute); }
+    .ledger-row b { font-weight: 600; }
+    .ledger-row .amount { text-align: right; font-weight: 600; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: .5rem; vertical-align: middle; }
+    @media (max-width: 780px) {
+      .ledger-row { grid-template-columns: 1fr auto; row-gap: .3rem; }
+      .ledger-head { display: none; }
+      .ledger-row .date { grid-column: 1 / -1; font-size: .74rem; color: var(--cream-mute); letter-spacing: .1em; text-transform: uppercase; }
+      .ledger-row .proof { grid-column: 1 / -1; }
+    }
+
+    /* ── POINTS ──────────────────────────────────────────────── */
+    .rewards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; margin-top: 2.4rem; }
+    @media (max-width: 860px) { .rewards { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .rewards { grid-template-columns: 1fr; } }
+    .reward { background: var(--forest-deep); padding: clamp(18px, 2.4vw, 26px); }
+    .reward b { display: block; font-family: var(--font-display); font-size: 1.6rem; line-height: 1; margin-bottom: .5rem; }
+    .reward span { font-size: .88rem; color: var(--cream-mute); }
+    .earn-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem 1.6rem; margin-top: 1.8rem; }
+    @media (max-width: 640px) { .earn-list { grid-template-columns: 1fr; } }
+    .earn-list li { list-style: none; display: flex; justify-content: space-between; gap: 1rem; font-size: .92rem; padding-bottom: .55rem; border-bottom: 1px solid var(--line); }
+    .earn-list li b { font-weight: 600; white-space: nowrap; }
+
+    /* ── SPLIT / MODEL ───────────────────────────────────────── */
+    .model { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(20px, 3vw, 32px); margin-top: 2.6rem; }
+    @media (max-width: 860px) { .model { grid-template-columns: 1fr; } }
+    .bar-split { display: flex; height: 34px; border-radius: 8px; overflow: hidden; margin: 1.4rem 0 1rem; }
+    .bar-split i { display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 600; color: rgba(11,31,22,.85); }
+    .split-legend { display: grid; gap: .5rem; font-size: .88rem; }
+    .split-legend div { display: flex; justify-content: space-between; gap: 1rem; }
+
+    /* ── FAQ ─────────────────────────────────────────────────── */
+    .faq { margin-top: 2.4rem; border-top: 1px solid var(--line); }
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq summary {
+      cursor: pointer; list-style: none; padding: 1.25rem 2.5rem 1.25rem 0; position: relative;
+      font-weight: 600; font-size: 1rem;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after {
+      content: "+"; position: absolute; right: .4rem; top: 50%; transform: translateY(-50%);
+      font-family: var(--font-display); font-size: 1.35rem; color: var(--cream-mute);
+    }
+    .faq details[open] summary::after { content: "–"; }
+    .faq p { padding-bottom: 1.35rem; font-size: .94rem; color: var(--cream-mute); max-width: 74ch; }
+
+    /* ── CTA ─────────────────────────────────────────────────── */
+    .cta { text-align: center; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(34px, 6vw, 64px) clamp(20px, 5vw, 48px); background: radial-gradient(70% 120% at 50% 0%, rgba(35,96,74,.5), transparent 70%); }
+    .cta .lead { margin: 1.1rem auto 2rem; }
+    .waitlist { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
+    .waitlist input { flex: 0 1 320px; padding: .95rem 1.2rem; border-radius: 999px; border: 1px solid var(--line-strong); background: rgba(243,236,216,.05); color: var(--cream); }
+    .waitlist input:focus { outline: 2px solid var(--forest-lt); outline-offset: 1px; }
+    .form-msg { margin-top: 1rem; font-size: .86rem; min-height: 1.3em; }
+
+    /* ── FOOTER ──────────────────────────────────────────────── */
+    footer { border-top: 1px solid var(--line); padding: clamp(38px, 5vw, 60px) 0 40px; }
+    .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: clamp(24px, 4vw, 48px); }
+    @media (max-width: 780px) { .foot-grid { grid-template-columns: 1fr; } }
+    .foot-grid h4 { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--cream-mute); margin-bottom: .9rem; font-weight: 600; }
+    .foot-grid ul { list-style: none; display: grid; gap: .5rem; font-size: .9rem; }
+    .foot-grid a:hover { text-decoration: underline; }
+    .legal { margin-top: clamp(32px, 5vw, 52px); padding-top: 22px; border-top: 1px solid var(--line); font-size: .78rem; color: var(--cream-mute); display: grid; gap: .7rem; }
+    .age {
+      display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .8rem; border-radius: 999px;
+      border: 1px solid var(--line-strong); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase;
+    }
+    .demo-flag {
+      display: inline-flex; gap: .5rem; align-items: center; padding: .5rem .9rem; border-radius: 999px;
+      background: rgba(238,139,51,.12); border: 1px solid rgba(238,139,51,.35); color: #F2B173;
+      font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600;
+    }
+    .skip {
+      position: absolute; left: -9999px; top: 0; background: var(--cream); color: var(--forest-deep);
+      padding: .6rem 1rem; border-radius: 0 0 8px 0; z-index: 100;
+    }
+    .skip:focus { left: 0; }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+
+<!-- ══ NAV ══════════════════════════════════════════════════ -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="ROLL FOR GOOD — início">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <g fill="none" stroke="#F3ECD8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 56 C31 41 15 39 13 25 C11.6 15 21 8 29.5 12 C37 15.4 34.5 34 32 45"/>
+          <path d="M32 56 C34 42 42 37 48 30 C54 22 51 11 43 11 C36.5 11 32.5 17.5 32 24"/>
+          <path d="M30.5 47 C27.5 37 23 30 17 25 M28.5 34 l-6.5 -1.5 M30 41 l-6.5 -1.2"/>
+        </g>
+      </svg>
+      <span class="brand-name">Roll for Good</span>
+    </a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#como">Como funciona</a>
+      <a href="#drops">Coleções</a>
+      <a href="#scan">Scan Impact</a>
+      <a href="#transparencia">Transparência</a>
+      <a href="#pontos">Pontos</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary" href="#lista">Entrar na lista</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ══ HERO ═════════════════════════════════════════════════ -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Mortalhas premium · Produção europeia</span>
+        <h1 class="h-xl">Enrola.<br>Participa.<br><span class="accent">Transforma.</span></h1>
+        <p class="lead hero-lead">
+          Mortalhas king size slim de papel fino, com uma diferença: cada pack transporta um valor fixo
+          para uma causa concreta. Escaneias o QR da embalagem, vês quanto foi doado, para quem foi
+          e quando saiu da conta. Sem percentagens vagas, sem promessas soltas.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#drops">Ver as coleções</a>
+          <a class="btn btn-ghost" href="#scan">Testar o Scan Impact</a>
+        </div>
+        <p class="hero-note">Venda exclusiva a maiores de 18 anos. Acessório para uso com produtos legais no país do comprador.</p>
+      </div>
+
+      <div class="packs" aria-hidden="true">
+        <div class="pack pack--pride">
+          <i class="bar"></i>
+          <div>
+            <div class="pack-name">Pride</div>
+            <div class="pack-meta">Drop 001 · Direitos LGBTQIA+</div>
+          </div>
+          <svg class="pack-leaf" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M32 54 C32 38 18 38 14 25 C11 15 20 9 30 11"/><path d="M32 54 C32 36 41 33 47 25 C52 18 48 10 41 11"/></g></svg>
+        </div>
+        <div class="pack pack--earth">
+          <div>
+            <div class="pack-name">Earth</div>
+            <div class="pack-meta">Drop 001 · Reflorestação</div>
+          </div>
+          <svg class="pack-leaf" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M32 54 C32 38 18 38 14 25 C11 15 20 9 30 11"/><path d="M32 54 C32 36 41 33 47 25 C52 18 48 10 41 11"/></g></svg>
+        </div>
+        <div class="pack pack--future">
+          <div>
+            <div class="pack-name">Future</div>
+            <div class="pack-meta">Drop 001 · Infância e educação</div>
+          </div>
+          <svg class="pack-leaf" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M32 54 C32 38 18 38 14 25 C11 15 20 9 30 11"/><path d="M32 54 C32 36 41 33 47 25 C52 18 48 10 41 11"/></g></svg>
+        </div>
+        <div class="pack pack--kraft">
+          <div>
+            <div class="pack-name">Core Unbleached</div>
+            <div class="pack-meta">Linha permanente · Sem branqueamento</div>
+          </div>
+          <svg class="pack-leaf" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M32 54 C32 38 18 38 14 25 C11 15 20 9 30 11"/><path d="M32 54 C32 36 41 33 47 25 C52 18 48 10 41 11"/></g></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-row reveal">
+      <div class="stat"><b data-count="0.25" data-prefix="€" data-dec="2">€0,25</b><span>Doado por cada pack vendido</span></div>
+      <div class="stat"><b data-count="100" data-suffix="%">100%</b><span>Das transferências publicadas com comprovativo</span></div>
+      <div class="stat"><b data-count="3">3</b><span>Causas no primeiro lançamento</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COMO FUNCIONA ════════════════════════════════════════ -->
+<section class="section" id="como">
+  <div class="container">
+    <span class="eyebrow">Como funciona</span>
+    <h2 class="h-lg">Três passos. Zero fé cega.</h2>
+    <p class="lead" style="margin-top:1rem">
+      A maioria das marcas diz que "apoia uma causa". Nós preferimos mostrar o extrato.
+      O produto é o mesmo gesto de sempre — o que muda é aquilo que ele passa a financiar.
+    </p>
+
+    <div class="steps">
+      <div class="card step reveal">
+        <div class="step-n">01</div>
+        <h3>Escolhes a causa</h3>
+        <p>Cada coleção está ligada a uma instituição parceira identificada pelo nome, com acordo escrito.
+           Escolhes o pack pela causa, não só pela cor.</p>
+      </div>
+      <div class="card step reveal">
+        <div class="step-n">02</div>
+        <h3>Escaneias o pack</h3>
+        <p>Cada embalagem tem um código único. Ao escanear, vês o valor exato que aquele pack gerou,
+           o lote a que pertence e o estado da transferência.</p>
+      </div>
+      <div class="card step reveal">
+        <div class="step-n">03</div>
+        <h3>Acompanhas o dinheiro</h3>
+        <p>Cada transferência entra no registo público com data, valor, destinatário e comprovativo.
+           Se o dinheiro ainda não saiu, também dizemos isso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DROPS ════════════════════════════════════════════════ -->
+<section class="section" id="drops" style="background:linear-gradient(180deg,transparent,rgba(27,67,50,.35),transparent)">
+  <div class="container">
+    <span class="eyebrow">Coleções</span>
+    <h2 class="h-lg">Linha permanente + Cause Drops</h2>
+    <p class="lead" style="margin-top:1rem">
+      A linha permanente (Core) mantém a marca de pé todos os meses. Os Cause Drops são edições limitadas
+      com meta pública: quando o drop atinge o objetivo, fecha, publicamos o resultado e abre o seguinte.
+    </p>
+
+    <div class="drops">
+      <article class="card drop reveal" style="--c: var(--pride-b)">
+        <span class="drop-tag">Drop 001 · Ativo</span>
+        <div class="pride-swatch" aria-hidden="true">
+          <i style="background:var(--pride-a)"></i><i style="background:var(--pride-b)"></i>
+          <i style="background:var(--pride-c)"></i><i style="background:var(--pride-d)"></i>
+          <i style="background:var(--pride-e)"></i>
+        </div>
+        <h3>Pride</h3>
+        <div class="cause">Direitos LGBTQIA+</div>
+        <p>Embalagem multicolor, papel natural king size slim, 32 folhas com filtros. Parceria a fechar
+           com associação nacional de apoio e linha de acolhimento.</p>
+        <div class="drop-figure">
+          <div class="donation">€0,25<small>por pack, valor fixo — não é percentagem</small></div>
+          <div class="progress"><i data-fill="42"></i></div>
+          <div class="progress-label"><span>€4.180 de €10.000</span><span>42%</span></div>
+        </div>
+      </article>
+
+      <article class="card drop reveal" style="--c: var(--earth)">
+        <span class="drop-tag">Drop 001 · Ativo</span>
+        <h3>Earth</h3>
+        <div class="cause">Reflorestação e restauro de habitat</div>
+        <p>Papel não branqueado, tinta de base vegetal, embalagem em cartão FSC. A coleção que dá o tom
+           visual da marca — e a que tem o custo ambiental mais fácil de auditar.</p>
+        <div class="drop-figure">
+          <div class="donation">€0,25<small>por pack, valor fixo — não é percentagem</small></div>
+          <div class="progress"><i data-fill="61"></i></div>
+          <div class="progress-label"><span>€6.120 de €10.000</span><span>61%</span></div>
+        </div>
+      </article>
+
+      <article class="card drop reveal" style="--c: var(--future)">
+        <span class="drop-tag">Drop 001 · Pré-lançamento</span>
+        <h3>Future</h3>
+        <div class="cause">Infância e educação</div>
+        <p>Azul profundo, acabamento mate. Destinada a instituições de apoio a crianças e jovens em risco,
+           com relatório de aplicação por projeto.</p>
+        <div class="drop-figure">
+          <div class="donation">€0,25<small>por pack, valor fixo — não é percentagem</small></div>
+          <div class="progress"><i data-fill="18"></i></div>
+          <div class="progress-label"><span>€1.795 de €10.000</span><span>18%</span></div>
+        </div>
+      </article>
+    </div>
+
+    <p class="tiny muted" style="margin-top:1.6rem">
+      Próximos na fila: <b>Hope</b> (laranja · combate à pobreza) e <b>Care</b> (roxo · proteção animal).
+      Cada drop só abre depois de existir contrato assinado com a instituição parceira.
+    </p>
+  </div>
+</section>
+
+<!-- ══ SCAN ═════════════════════════════════════════════════ -->
+<section class="section" id="scan">
+  <div class="container">
+    <div class="scan-wrap">
+      <div>
+        <span class="eyebrow">Scan Impact</span>
+        <h2 class="h-lg">O teu pack tem número.</h2>
+        <p class="lead" style="margin-top:1rem">
+          Cada embalagem sai da fábrica com um código único impresso ao lado do QR. Escaneia com a câmara
+          ou escreve o código aqui — recebes o recibo de impacto daquele pack específico.
+        </p>
+
+        <form class="scan-form" id="scanForm" autocomplete="off">
+          <label for="scanInput" class="sr-only" style="position:absolute;left:-9999px">Código do pack</label>
+          <input id="scanInput" name="code" placeholder="E001-738291" maxlength="12" spellcheck="false">
+          <button class="btn btn-primary" type="submit">Ver impacto</button>
+        </form>
+
+        <div class="code-chips">
+          <button class="code-chip" data-demo="E001-738291">E001-738291</button>
+          <button class="code-chip" data-demo="P001-114522">P001-114522</button>
+          <button class="code-chip" data-demo="F001-902317">F001-902317</button>
+        </div>
+        <p class="tiny muted" style="margin-top:1.2rem">
+          Protótipo funcional com dados de demonstração. Na versão real, o código é validado contra o lote
+          de produção e fica associado à conta de quem o escaneia primeiro.
+        </p>
+      </div>
+
+      <div class="card receipt" id="receipt" aria-live="polite">
+        <div class="receipt-head">
+          <div>
+            <div class="eyebrow" style="margin-bottom:.4rem">Recibo de impacto</div>
+            <div class="receipt-code" id="rCode">— — — —</div>
+          </div>
+          <svg class="qr" id="rQr" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"></svg>
+        </div>
+        <div class="receipt-body">
+          <div class="r-line"><span>Coleção</span><b id="rDrop">—</b></div>
+          <div class="r-line"><span>Causa</span><b id="rCause">—</b></div>
+          <div class="r-line"><span>Instituição destinatária</span><b id="rOrg">—</b></div>
+          <div class="r-line"><span>Lote de produção</span><b id="rBatch">—</b></div>
+          <div class="r-line"><span>Estado da transferência</span><b id="rState">—</b></div>
+        </div>
+        <div class="r-total">
+          <span class="muted">Contribuição deste pack</span>
+          <b id="rAmount">€0,00</b>
+        </div>
+        <p class="receipt-foot" id="rFoot">Introduz um código para ver o recibo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRANSPARÊNCIA ════════════════════════════════════════ -->
+<section class="section" id="transparencia" style="background:linear-gradient(180deg,transparent,rgba(27,67,50,.35),transparent)">
+  <div class="container">
+    <span class="eyebrow">Transparência</span>
+    <h2 class="h-lg">O registo público</h2>
+    <p class="lead" style="margin-top:1rem">
+      Uma marca que diz "apoiamos o ambiente" não está a dizer nada. Isto é o que dizemos em vez disso:
+      quanto entrou, quanto saiu, para quem, em que dia — e o que ainda está por transferir.
+    </p>
+
+    <p style="margin-top:1.6rem"><span class="demo-flag">⚠ Dados de demonstração — nenhuma venda real ocorreu</span></p>
+
+    <div class="stat-row reveal" style="margin-top:1.6rem">
+      <div class="stat"><b data-count="18742.5" data-prefix="€" data-dec="2">€18.742,50</b><span>Vendas acumuladas (bruto)</span></div>
+      <div class="stat"><b data-count="12095" data-prefix="€" data-dec="2">€12.095,00</b><span>Fundo de causas gerado</span></div>
+      <div class="stat"><b data-count="937.12" data-prefix="€" data-dec="2">€937,12</b><span>Já transferido às instituições</span></div>
+    </div>
+
+    <div class="ledger reveal">
+      <div class="ledger-row ledger-head">
+        <div>Data</div><div>Destinatário</div><div>Aplicação</div><div class="amount">Valor</div>
+      </div>
+      <div class="ledger-row">
+        <div class="date">12 · 09 · 2026</div>
+        <div><span class="dot" style="background:var(--earth)"></span><b>Earth Drop 001 · ONG parceira</b></div>
+        <div class="proof muted">Plantação de 120 árvores autóctones · comprovativo #TR-0031</div>
+        <div class="amount">€300,00</div>
+      </div>
+      <div class="ledger-row">
+        <div class="date">03 · 10 · 2026</div>
+        <div><span class="dot" style="background:var(--pride-b)"></span><b>Pride Drop 001 · Associação parceira</b></div>
+        <div class="proof muted">Linha de apoio — 2 meses de operação · comprovativo #TR-0042</div>
+        <div class="amount">€250,00</div>
+      </div>
+      <div class="ledger-row">
+        <div class="date">20 · 10 · 2026</div>
+        <div><span class="dot" style="background:var(--earth)"></span><b>Earth Drop 001 · ONG parceira</b></div>
+        <div class="proof muted">Restauro de 0,4 ha de habitat ripícola · comprovativo #TR-0055</div>
+        <div class="amount">€387,12</div>
+      </div>
+      <div class="ledger-row">
+        <div class="date">Pendente</div>
+        <div><span class="dot" style="background:var(--future)"></span><b>Future Drop 001</b></div>
+        <div class="proof muted">Transferência agendada para o fecho do trimestre</div>
+        <div class="amount">€1.795,00</div>
+      </div>
+    </div>
+
+    <div class="model">
+      <div class="card reveal">
+        <h3 class="h-md">Porque é valor fixo e não percentagem</h3>
+        <p class="muted" style="margin-top:.9rem;font-size:.94rem">
+          "5% das vendas" obriga a explicar se é sobre o preço com IVA, sem IVA, ou sobre o lucro — e ninguém
+          lê essa nota de rodapé. <b>€0,25 por pack vendido</b> é verificável por qualquer pessoa com uma
+          calculadora: 10.000 packs são €2.500; 100.000 packs são €25.000.
+        </p>
+        <div class="bar-split" aria-hidden="true">
+          <i style="width:24%;background:#8FA89B">Produção</i>
+          <i style="width:18%;background:#A8BFAF">Logística</i>
+          <i style="width:23%;background:#C3D2C6">IVA + taxas</i>
+          <i style="width:20%;background:#E0E4D8">Operação</i>
+          <i style="width:15%;background:var(--earth)">Causa</i>
+        </div>
+        <div class="split-legend muted">
+          <div><span>Estrutura ilustrativa de um pack a €4,99</span><span>—</span></div>
+          <div><span>Doação por pack</span><b style="color:var(--cream)">€0,25</b></div>
+          <div><span>Compromisso mínimo anual ao parceiro</span><b style="color:var(--cream)">contratualizado</b></div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3 class="h-md">Regras que assumimos por escrito</h3>
+        <ul style="list-style:none;display:grid;gap:.9rem;margin-top:1rem;font-size:.94rem">
+          <li>→ <b>O valor doado não depende do lucro.</b> Sai por unidade vendida, mesmo em mês mau.</li>
+          <li>→ <b>Transferências trimestrais</b>, publicadas no registo com comprovativo bancário.</li>
+          <li>→ <b>Nome real da instituição</b> em cada drop. Nada de "apoiamos projetos ambientais".</li>
+          <li>→ <b>Se um drop não vender</b>, publicamos o número na mesma. O registo não é só para os meses bons.</li>
+          <li>→ <b>Contas revistas por contabilista certificado</b> antes de cada publicação trimestral.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PONTOS ═══════════════════════════════════════════════ -->
+<section class="section" id="pontos">
+  <div class="container">
+    <span class="eyebrow">Impact Points</span>
+    <h2 class="h-lg">Recompensa participação, não consumo</h2>
+    <p class="lead" style="margin-top:1rem">
+      Os pontos existem para premiar quem acompanha a causa e traz gente para a comunidade — não para
+      incentivar ninguém a comprar mais do que compraria. Por isso a maior parte das formas de ganhar pontos
+      não passa por comprar nada.
+    </p>
+
+    <ul class="earn-list">
+      <li><span>Escanear o QR de um pack</span><b>+50 pts</b></li>
+      <li><span>Completar o perfil e escolher causa</span><b>+100 pts</b></li>
+      <li><span>Devolver embalagens para reciclagem</span><b>+120 pts</b></li>
+      <li><span>Participar em ação de voluntariado do parceiro</span><b>+400 pts</b></li>
+      <li><span>Trazer um amigo que ativa conta</span><b>+150 pts</b></li>
+      <li><span>Completar um desafio mensal da comunidade</span><b>+200 pts</b></li>
+    </ul>
+
+    <div class="rewards">
+      <div class="reward"><b>500</b><span>Desconto na próxima encomenda</span></div>
+      <div class="reward"><b>1.000</b><span>Pack especial da comunidade</span></div>
+      <div class="reward"><b>2.500</b><span>Edição limitada de artista</span></div>
+      <div class="reward"><b>5.000</b><span>Kit exclusivo + nome no relatório anual</span></div>
+    </div>
+
+    <p class="tiny muted" style="margin-top:1.6rem">
+      Sorteios e passatempos, a existirem, ficam sujeitos a regulamento próprio e às regras aplicáveis a
+      promoções comerciais — validados juridicamente antes de qualquer campanha. Nunca haverá sorteio cuja
+      única forma de participação seja comprar.
+    </p>
+  </div>
+</section>
+
+<!-- ══ FAQ ══════════════════════════════════════════════════ -->
+<section class="section" id="faq" style="background:linear-gradient(180deg,transparent,rgba(27,67,50,.35),transparent)">
+  <div class="container">
+    <span class="eyebrow">Perguntas frequentes</span>
+    <h2 class="h-lg">O que costumam perguntar</h2>
+
+    <div class="faq">
+      <details open>
+        <summary>Isto é uma marca de canábis?</summary>
+        <p>Não. A ROLL FOR GOOD vende mortalhas e acessórios para fumar — produtos legais, vendidos a maiores
+        de 18 anos. A comunicação da marca não promove o consumo de qualquer substância nem se posiciona
+        em torno de canábis recreativa. O que o cliente faz com o produto, dentro da lei do seu país, é da
+        sua responsabilidade.</p>
+      </details>
+      <details>
+        <summary>Como sei que a doação acontece mesmo?</summary>
+        <p>Cada transferência entra no registo público com data, valor, destinatário e referência de
+        comprovativo. As contas são fechadas trimestralmente com contabilista certificado, e a instituição
+        parceira confirma a receção. Um pack cujo dinheiro ainda não saiu aparece como "pendente" — não
+        escondemos o intervalo entre a venda e a transferência.</p>
+      </details>
+      <details>
+        <summary>Porque é que o valor é €0,25 e não 5%?</summary>
+        <p>Porque uma percentagem obriga a definir sobre que base incide e torna a promessa impossível de
+        verificar de fora. Um valor fixo por unidade vendida é auditável: basta multiplicar pelo número de
+        packs. Se um dia mudarmos o valor, muda para cima e fica anunciado antes do drop.</p>
+      </details>
+      <details>
+        <summary>As instituições recebem sempre, mesmo que a empresa dê prejuízo?</summary>
+        <p>Sim. O compromisso está indexado a unidades vendidas, não a lucro. É por isso que o valor tem de
+        estar dentro da margem desde o primeiro cálculo de custo — não é um gesto que se corta quando aperta.</p>
+      </details>
+      <details>
+        <summary>Quem fabrica as mortalhas?</summary>
+        <p>Fabricantes europeus com produção white-label — Espanha, Eslovénia, Grécia, Alemanha e Áustria são
+        os mercados onde estamos a avaliar parceiros. A escolha do fornecedor é feita por amostra cega:
+        gramagem, cola, comportamento de queima e qualidade de impressão testados antes de fechar contrato.</p>
+      </details>
+      <details>
+        <summary>Quando é o lançamento?</summary>
+        <p>O primeiro drop abre quando três coisas estiverem fechadas: contrato com a instituição parceira,
+        amostras aprovadas do fabricante e registo de marca submetido. Quem estiver na lista recebe o aviso
+        antes da venda pública.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══════════════════════════════════════════════════ -->
+<section class="section" id="lista">
+  <div class="container">
+    <div class="cta reveal">
+      <span class="eyebrow" style="justify-content:center">Lista de lançamento</span>
+      <h2 class="h-lg">Every roll creates an impact</h2>
+      <p class="lead">
+        Deixa o email e recebes o primeiro drop antes de abrir ao público — mais o primeiro relatório
+        de transparência, esteja ele bom ou mau.
+      </p>
+      <form class="waitlist" id="waitForm" autocomplete="off">
+        <label for="waitEmail" style="position:absolute;left:-9999px">Email</label>
+        <input id="waitEmail" type="email" placeholder="o.teu@email.com" required>
+        <button class="btn btn-primary" type="submit">Quero entrar</button>
+      </form>
+      <p class="form-msg muted" id="waitMsg"></p>
+      <p class="tiny muted" style="margin-top:.4rem">
+        Protótipo — este formulário ainda não está ligado a nenhum serviço de email. Nada é enviado nem guardado.
+      </p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ══ FOOTER ═══════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="brand" style="margin-bottom:1rem">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <g fill="none" stroke="#F3ECD8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M32 56 C31 41 15 39 13 25 C11.6 15 21 8 29.5 12 C37 15.4 34.5 34 32 45"/>
+              <path d="M32 56 C34 42 42 37 48 30 C54 22 51 11 43 11 C36.5 11 32.5 17.5 32 24"/>
+              <path d="M30.5 47 C27.5 37 23 30 17 25 M28.5 34 l-6.5 -1.5 M30 41 l-6.5 -1.2"/>
+            </g>
+          </svg>
+          <span class="brand-name">Roll for Good</span>
+        </div>
+        <p class="tiny muted" style="max-width:34ch">
+          Mortalhas premium de produção europeia. Cada pack financia uma causa com valor fixo e registo público.
+        </p>
+        <p style="margin-top:1.2rem"><span class="age">18+ · Venda a adultos</span></p>
+      </div>
+      <div>
+        <h4>Marca</h4>
+        <ul>
+          <li><a href="#como">Como funciona</a></li>
+          <li><a href="#drops">Coleções</a></li>
+          <li><a href="#pontos">Impact Points</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Impacto</h4>
+        <ul>
+          <li><a href="#transparencia">Registo público</a></li>
+          <li><a href="#scan">Scan Impact</a></li>
+          <li><a href="#lista">Lista de lançamento</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="legal">
+      <p><b>Aviso de idade.</b> Produtos destinados exclusivamente a maiores de 18 anos. A idade é verificada no checkout.</p>
+      <p><b>Natureza do produto.</b> Mortalhas e acessórios para fumar. A marca não vende, não fornece e não promove o consumo
+      de tabaco ou de qualquer outra substância, e não se destina a menores nem a não-fumadores.</p>
+      <p><b>Estado do projeto.</b> Página de conceito. Nomes de instituições, valores, lotes e transferências apresentados
+      são exemplos de demonstração — não correspondem a vendas ou doações reais. A comunicação final e as parcerias
+      serão revistas juridicamente antes de qualquer campanha.</p>
+      <p>© 2026 ROLL FOR GOOD (nome de trabalho) · Conceito em desenvolvimento</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ── reveal on scroll ───────────────────────────────────── */
+  var revealables = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+      countUp(e.target);
+      fillBars(e.target);
+    });
+  }, { threshold: .18 });
+  revealables.forEach(function (el) { io.observe(el); });
+
+  /* progress bars inside drops (not .reveal-gated ones already handled) */
+  var barIo = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.style.width = e.target.dataset.fill + '%';
+      barIo.unobserve(e.target);
+    });
+  }, { threshold: .4 });
+  document.querySelectorAll('.progress i[data-fill]').forEach(function (b) { barIo.observe(b); });
+
+  function fillBars(scope) {
+    scope.querySelectorAll('.progress i[data-fill]').forEach(function (b) {
+      b.style.width = b.dataset.fill + '%';
+    });
+  }
+
+  /* ── number count-up ────────────────────────────────────── */
+  function fmt(n, dec) {
+    /* ponto para milhares, vírgula para decimais — como nas etiquetas de preço */
+    return n.toLocaleString('de-DE', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  }
+  function countUp(scope) {
+    scope.querySelectorAll('[data-count]').forEach(function (el) {
+      var target = parseFloat(el.dataset.count);
+      var dec = parseInt(el.dataset.dec || '0', 10);
+      var prefix = el.dataset.prefix || '';
+      var suffix = el.dataset.suffix || '';
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.textContent = prefix + fmt(target, dec) + suffix;
+        return;
+      }
+      var start = performance.now(), dur = 1300;
+      (function tick(now) {
+        var p = Math.min((now - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = prefix + fmt(target * eased, dec) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      })(start);
+    });
+  }
+
+  /* ── Scan Impact demo ───────────────────────────────────── */
+  var PACKS = {
+    'E001-738291': {
+      drop: 'Earth · Drop 001',
+      cause: 'Reflorestação e restauro de habitat',
+      org: 'ONG ambiental parceira (a anunciar)',
+      batch: 'LOTE EA-2609 · 5.000 unidades',
+      state: 'Transferido em 20/10/2026',
+      amount: 0.25,
+      foot: 'Este pack faz parte de €6.120 já gerados pela coleção Earth. Transferência associada: comprovativo #TR-0055.'
+    },
+    'P001-114522': {
+      drop: 'Pride · Drop 001',
+      cause: 'Direitos LGBTQIA+',
+      org: 'Associação nacional parceira (a anunciar)',
+      batch: 'LOTE PR-2608 · 3.000 unidades',
+      state: 'Transferido em 03/10/2026',
+      amount: 0.25,
+      foot: 'Este pack faz parte de €4.180 já gerados pela coleção Pride. Transferência associada: comprovativo #TR-0042.'
+    },
+    'F001-902317': {
+      drop: 'Future · Drop 001',
+      cause: 'Infância e educação',
+      org: 'Instituição de apoio à infância (a anunciar)',
+      batch: 'LOTE FU-2610 · 2.000 unidades',
+      state: 'Pendente · transferência no fecho do trimestre',
+      amount: 0.25,
+      foot: 'Ainda não transferido. €1.795 acumulados aguardam o fecho trimestral — o estado muda aqui assim que o comprovativo existir.'
+    }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function pseudoQr(seed) {
+    /* desenho decorativo determinístico a partir do código — não é um QR válido */
+    var h = 0;
+    for (var i = 0; i < seed.length; i++) { h = (h * 31 + seed.charCodeAt(i)) >>> 0; }
+    var out = '<rect width="21" height="21" fill="#F3ECD8"/>';
+    function finder(x, y) {
+      return '<rect x="' + x + '" y="' + y + '" width="7" height="7" fill="#0B1F16"/>' +
+             '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="5" height="5" fill="#F3ECD8"/>' +
+             '<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3" fill="#0B1F16"/>';
+    }
+    for (var y = 0; y < 21; y++) {
+      for (var x = 0; x < 21; x++) {
+        var corner = (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12);
+        if (corner) continue;
+        h = (h * 1103515245 + 12345) >>> 0;
+        if ((h >>> 16) % 100 < 46) {
+          out += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="#0B1F16"/>';
+        }
+      }
+    }
+    return out + finder(0, 0) + finder(14, 0) + finder(0, 14);
+  }
+
+  function render(code) {
+    var data = PACKS[code];
+    if (!data) {
+      $('rCode').textContent = code;
+      $('rDrop').textContent = $('rCause').textContent = $('rOrg').textContent =
+        $('rBatch').textContent = $('rState').textContent = '—';
+      $('rAmount').textContent = '€0,00';
+      $('rFoot').innerHTML = '<span class="r-error">Código não encontrado nesta demonstração. Experimenta um dos códigos de exemplo acima.</span>';
+      $('rQr').innerHTML = '';
+      return;
+    }
+    $('rCode').textContent = code;
+    $('rDrop').textContent = data.drop;
+    $('rCause').textContent = data.cause;
+    $('rOrg').textContent = data.org;
+    $('rBatch').textContent = data.batch;
+    $('rState').textContent = data.state;
+    $('rAmount').textContent = '€' + fmt(data.amount, 2);
+    $('rFoot').textContent = data.foot;
+    $('rQr').innerHTML = pseudoQr(code);
+  }
+
+  $('scanForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var code = $('scanInput').value.trim().toUpperCase();
+    if (code) render(code);
+  });
+
+  document.querySelectorAll('.code-chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      $('scanInput').value = chip.dataset.demo;
+      render(chip.dataset.demo);
+    });
+  });
+
+  render('E001-738291');
+
+  /* ── waitlist (demo) ────────────────────────────────────── */
+  $('waitForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = $('waitMsg');
+    msg.textContent = 'Guardado localmente apenas nesta demonstração — liga um serviço de email antes do lançamento.';
+    msg.style.color = 'var(--earth)';
+    $('waitEmail').value = '';
+  });
+})();
+</script>
+</body>
+</html>
